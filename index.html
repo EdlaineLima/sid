@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0C0520">
+<title>Pegar meu código do Sid</title>
+<link rel="icon" href="icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--olho:#3DF0F5;--aro:#D946FF;--texto:#F6F2FF;--suave:#CBBDF0;--fundo:#0C0520;--linha:#50309C}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100svh;background:radial-gradient(90% 60% at 24% 30%,#35177F 0,#1A0B3E 45%,var(--fundo) 100%) no-repeat var(--fundo);color:var(--texto);font:400 17px/1.5 Barlow,"Segoe UI",sans-serif}
+main{max-width:1020px;margin:auto;padding:clamp(20px,5vw,64px) clamp(20px,5vw,40px) 48px;display:grid;gap:8px 64px}
+.sid{width:min(190px,48vw);margin:auto}.sid svg{display:block;width:100%;height:auto;overflow:visible}
+.f{opacity:0}.normal{opacity:1}
+.pronto{--olho:#2BE6A0;--aro:#2BE6A0}.pronto .normal{opacity:0}.pronto .feliz{opacity:1}
+.braco-d,.braco-e{transform-box:fill-box;transform-origin:50% 19%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.braco-d{transform:rotate(-16deg)}.braco-e{transform:rotate(16deg)}.pronto .braco-d{transform:rotate(-152deg)}.pronto .braco-e{transform:rotate(152deg)}
+h1{font-size:clamp(2rem,1.4rem + 2.6vw,3.1rem);line-height:1.08;font-weight:700;text-wrap:balance}
+h2{font-size:1.5rem;line-height:1.2;font-weight:600}
+.entrada{margin-top:12px;color:var(--suave);max-width:46ch}
+form{margin-top:24px;display:grid;gap:16px;max-width:420px}
+label{display:grid;gap:6px;font-weight:500}
+input{width:100%;min-height:52px;padding:8px 14px;border-radius:10px;border:1px solid var(--linha);background:#0B0420;color:var(--texto);font:500 18px Barlow,"Segoe UI",sans-serif}
+#final{width:8.5em;letter-spacing:.2em;font-variant-numeric:tabular-nums}
+input:hover{border-color:#C04DFF}
+:focus-visible{outline:3px solid #3DF0F5;outline-offset:2px}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 26px;border:0;border-radius:12px;background:linear-gradient(100deg,#B01FE0,#6D28D9);color:#fff;font:600 18px Barlow,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.botao:hover{filter:brightness(1.1)}.botao:disabled{background:#3A2870;color:#BBA9E6;cursor:default}
+.recado{min-height:1.5em;color:#FFD98A;max-width:46ch}.recado:empty{min-height:0}
+a{color:#B5F3F6}
+#titulo:focus{outline:none}
+.codigo{margin:20px 0 14px;font-size:clamp(2rem,1.2rem + 5vw,3.6rem);line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;color:#2BE6A0;white-space:nowrap;user-select:all}
+.celular{margin-top:20px;padding:14px 16px;border-radius:10px;background:rgba(255,200,87,.14);color:#FFE2A6;max-width:52ch}
+ol{margin:18px 0 0;padding-left:1.4em;display:grid;gap:14px;max-width:56ch}li::marker{color:#D946FF;font-weight:700}
+code{padding:2px 7px;border-radius:6px;background:#0B0420;font:500 .95em Consolas,monospace;overflow-wrap:anywhere}
+.passos{margin-top:40px}.passos .botao{margin-top:10px}
+footer{max-width:1020px;margin:auto;padding:0 clamp(20px,5vw,40px) 40px;font-size:15px;color:var(--suave)}footer p{max-width:70ch}
+@media(min-width:800px){main{grid-template-columns:300px 1fr;align-items:start}.sid{width:300px;position:sticky;top:48px}h1{margin-top:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sid" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300"><defs>
+<linearGradient id="branco" x1=".2" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EBE4FA"/><stop offset="1" stop-color="#9F8BD0"/></linearGradient>
+<linearGradient id="roxo" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="#B45CFF"/><stop offset=".45" stop-color="#7424D6"/><stop offset="1" stop-color="#34107A"/></linearGradient>
+<linearGradient id="escuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B2C66"/><stop offset="1" stop-color="#0D0622"/></linearGradient>
+<linearGradient id="visor" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#241A45"/><stop offset=".5" stop-color="#090414"/><stop offset="1" stop-color="#04020A"/></linearGradient>
+<radialGradient id="halo"><stop offset=".55" stop-color="var(--aro,#D946FF)" stop-opacity="0"/><stop offset=".8" stop-color="var(--aro,#D946FF)" stop-opacity=".38"/><stop offset="1" stop-color="var(--aro,#D946FF)" stop-opacity="0"/></radialGradient>
+<radialGradient id="luz"><stop offset="0" stop-color="var(--olho,#3DF0F5)" stop-opacity=".5"/><stop offset="1" stop-color="var(--olho,#3DF0F5)" stop-opacity="0"/></radialGradient>
+</defs>
+<g class="aro"><circle cx="120" cy="158" r="132" fill="url(#halo)"/>
+<circle cx="120" cy="158" r="104" fill="rgba(18,6,44,.5)" stroke="var(--aro)" stroke-width="6"/><circle cx="120" cy="158" r="104" fill="none" stroke="#fff" stroke-width="1.8" opacity=".85"/>
+<circle class="anel" cx="120" cy="158" r="93" fill="none" stroke="var(--olho)" stroke-width="1.6" stroke-dasharray="3 14" opacity=".8"/></g>
+<g class="corpo"><rect x="92" y="234" width="18" height="22" rx="7" fill="url(#escuro)"/>
+<path d="M88 250h26l5 24h-36z" fill="url(#branco)"/><path d="M81 286c0-11 8-17 20-17s20 6 20 17z" fill="url(#roxo)"/><rect x="81" y="283" width="40" height="6" rx="3" fill="url(#escuro)"/><rect x="130" y="234" width="18" height="22" rx="7" fill="url(#escuro)"/>
+<path d="M126 250h26l5 24h-36z" fill="url(#branco)"/><path d="M119 286c0-11 8-17 20-17s20 6 20 17z" fill="url(#roxo)"/><rect x="119" y="283" width="40" height="6" rx="3" fill="url(#escuro)"/>
+<g class="braco-e"><rect x="64" y="180" width="16" height="30" rx="8" fill="url(#escuro)"/>
+<rect x="59" y="197" width="26" height="27" rx="12" fill="url(#branco)"/><rect x="59" y="204" width="26" height="6" fill="url(#roxo)"/>
+<circle cx="72" cy="231" r="10.5" fill="url(#escuro)" stroke="#8E6BE0" stroke-width="2"/><circle cx="72" cy="180" r="12.5" fill="url(#roxo)"/></g>
+<path d="M84 182c0-11 10-18 24-18h24c14 0 24 7 24 18l-5 36c-2 14-12 22-31 22s-29-8-31-22z" fill="url(#branco)"/>
+<path d="M89 218h62c-2 14-12 22-31 22s-29-8-31-22z" fill="url(#roxo)"/><path d="M92 214h56" stroke="#0D0622" stroke-width="6"/><path d="M106 214h28" stroke="var(--olho)" stroke-width="3" stroke-linecap="round"/>
+<rect x="101" y="177" width="38" height="27" rx="9" fill="#0A0418" stroke="#7424D6" stroke-width="2"/>
+<g fill="var(--olho)" stroke="var(--olho)" stroke-width="1.5"><path d="M110 184v14M120 181v14M130 184v13"/><rect x="107.500" y="188" width="5" height="6" rx="1"/><rect x="117.500" y="183" width="5" height="7" rx="1"/><rect x="127.500" y="187" width="5" height="6" rx="1"/></g>
+<g class="braco-d"><rect x="160" y="180" width="16" height="30" rx="8" fill="url(#escuro)"/>
+<rect x="155" y="197" width="26" height="27" rx="12" fill="url(#branco)"/><rect x="155" y="204" width="26" height="6" fill="url(#roxo)"/>
+<circle cx="168" cy="231" r="10.5" fill="url(#escuro)" stroke="#8E6BE0" stroke-width="2"/><circle cx="168" cy="180" r="12.5" fill="url(#roxo)"/></g>
+<rect x="104" y="152" width="32" height="15" rx="7" fill="url(#escuro)"/>
+<g class="cabeca"><g transform="translate(34 18) scale(1.075)">
+<rect x="2" y="44" width="24" height="46" rx="12" fill="url(#escuro)"/><rect x="134" y="44" width="24" height="46" rx="12" fill="url(#escuro)"/>
+<ellipse cx="9" cy="67" rx="6" ry="15" fill="url(#roxo)" stroke="var(--olho,#3DF0F5)" stroke-width="2.4"/><ellipse cx="151" cy="67" rx="6" ry="15" fill="url(#roxo)" stroke="var(--olho,#3DF0F5)" stroke-width="2.4"/>
+<rect x="16" y="6" width="128" height="118" rx="54" fill="url(#branco)"/>
+<path d="M62 7.5C67 6.4 73 6 80 6s13 .4 18 1.5l-5 17c-8-1.6-18-1.6-26 0z" fill="url(#roxo)"/>
+<path d="M29 46C34 28 46 19 58 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M80 30c36 0 51 10 51 40s-17 40-51 40-51-10-51-40 15-40 51-40z" fill="url(#visor)" stroke="#5B3AA6" stroke-width="2.5"/>
+<path d="M36 64c2-18 14-27 44-27 14 0 25 2 33 7-26 2-52 8-77 20z" fill="#fff" opacity=".1"/>
+<ellipse cx="80" cy="70" rx="46" ry="32" fill="url(#luz)"/>
+<g class="rosto" fill="var(--olho,#3DF0F5)" stroke="var(--olho,#3DF0F5)" stroke-linecap="round" stroke-linejoin="round">
+<g class="f normal"><g class="pisca" stroke="none"><rect x="50" y="50" width="17" height="27" rx="8.5"/><rect x="93" y="50" width="17" height="27" rx="8.5"/></g><path d="M69 87c5 7 17 7 22 0" fill="none" stroke-width="5"/></g>
+<g class="f feliz"><path d="M47 70c3-15 19-15 22 0M91 70c3-15 19-15 22 0" fill="none" stroke-width="6.5"/><path d="M64 82h32c-2 15-30 15-32 0z" stroke-width="3"/></g>
+<g class="f triste"><path d="M49 63l17-7M111 63l-17-7" fill="none" stroke-width="5"/><g stroke="none"><circle cx="59" cy="72" r="6.5"/><circle cx="101" cy="72" r="6.5"/></g><path d="M69 94c5-7 17-7 22 0" fill="none" stroke-width="5"/></g>
+<g class="f dorme"><path d="M49 66c4 6 14 6 18 0M93 66c4 6 14 6 18 0" fill="none" stroke-width="5"/><path d="M75 88h10" fill="none" stroke-width="4.5"/></g>
+</g></g></g></g></svg></div>
+  <div>
+    <section id="pedir">
+      <h1>Pegue o seu código do Sid</h1>
+      <p class="entrada">Use os mesmos dados da sua compra. O código aparece aqui na hora.</p>
+      <form id="form" novalidate>
+        <label for="email">E-mail da compra<input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" required></label>
+        <label for="final">4 últimos números do celular da compra<input id="final" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+        <button class="botao" id="enviar">Pegar meu código</button>
+        <p class="recado" id="recado" role="alert"></p>
+      </form>
+    </section>
+    <section id="achou" hidden>
+      <h1 id="titulo" tabindex="-1">Este é o seu código</h1>
+      <p class="codigo" id="codigo"></p>
+      <button class="botao" id="copiar" type="button">Copiar código</button>
+      <p class="entrada">Ele é só seu e funciona em um computador.</p>
+      <p class="celular">O Sid funciona no computador, com o Google Chrome. Se você está no celular, guarde o código e abra esta página no computador para instalar.</p>
+      <div class="passos">
+        <h2>Como instalar no computador</h2>
+        <ol>
+          <li>Baixe o Sid.<br><a class="botao" href="sid.zip" download>Baixar o Sid</a></li>
+          <li>Abra a pasta Downloads, clique com o botão direito em <code>sid.zip</code> e escolha <b>Extrair tudo</b>. Guarde a pasta: se você apagar, o Sid some do Chrome.</li>
+          <li>No Chrome, abra uma aba nova, digite <code>chrome://extensions</code> e aperte Enter.</li>
+          <li>Ligue o <b>Modo do desenvolvedor</b>, no canto de cima, à direita.</li>
+          <li>Clique em <b>Carregar sem compactação</b> e escolha a pasta <code>sid</code> que você extraiu.</li>
+          <li>Abra a sala da Safirion, entre na sua conta e digite o seu código quando o Sid pedir.</li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><p>Alto risco: você pode perder todo o dinheiro que colocar. O Sid segue o indicador sozinho, e isso não é promessa de ganho. Comece pela conta demo. Só para maiores de 18 anos.</p></footer>
+<script>
+const CFG = {"servidor":"https://jlkliqsgmvuprmflrehn.supabase.co/functions/v1/sid","pagina":"https://edlainelima.github.io/sid/","whatsapp":"https://wa.me/message/63Z6J7GLIDC4C1"};
+const $ = (id) => document.getElementById(id);
+const FALA = {
+  nao_achei: 'Não achei uma compra com esses dados. Confira o e-mail e o celular que você usou no pagamento. Se acabou de pagar, espere um minuto e tente de novo.',
+  encerrado: 'O acesso desta compra foi encerrado.',
+  espere: 'Foram muitas tentativas. Espere 15 minutos e tente de novo.',
+  rede: 'Não consegui conferir agora. Veja a sua internet e tente de novo.',
+};
+const recado = (texto, ajuda) => {
+  $('recado').textContent = texto;
+  if (ajuda) { const a = Object.assign(document.createElement('a'), { href: CFG.whatsapp, textContent: 'Falar com a Ed no WhatsApp' }); $('recado').append(' ', a, '.'); }
+};
+$('final').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault(); recado('');
+  const email = $('email').value.trim(), final = $('final').value;
+  if (!/^\S+@\S+\.\S+$/.test(email)) { recado('Escreva o e-mail completo, como no pagamento.'); return $('email').focus(); }
+  if (final.length !== 4) { recado('Escreva os 4 últimos números do celular.'); return $('final').focus(); }
+  $('enviar').disabled = true; $('enviar').textContent = 'Conferindo…';
+  let r;
+  try { r = await (await fetch(CFG.servidor, { method: 'POST', body: JSON.stringify({ acao: 'pegar', email, final }), signal: AbortSignal.timeout(15000) })).json(); } catch { r = { motivo: 'rede' }; }
+  $('enviar').disabled = false; $('enviar').textContent = 'Pegar meu código';
+  if (!r.ok) return recado(FALA[r.motivo] || FALA.rede, true);
+  $('codigo').textContent = r.codigo;
+  $('pedir').hidden = true; $('achou').hidden = false;
+  document.body.classList.add('pronto'); scrollTo(0, 0); $('titulo').focus({ preventScroll: true });
+});
+$('copiar').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('codigo').textContent); $('copiar').textContent = 'Código copiado'; }
+  catch { getSelection().selectAllChildren($('codigo')); $('copiar').textContent = 'Selecionado: aperte Ctrl+C'; }
+  setTimeout(() => { $('copiar').textContent = 'Copiar código'; }, 3000);
+});
+</script>
+</body>
+</html>
