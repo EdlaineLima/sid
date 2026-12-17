@@ -119,7 +119,7 @@ footer{max-width:1020px;margin:auto;padding:0 clamp(20px,5vw,40px) 40px;font-siz
 </main>
 <footer><p>Alto risco. Pode haver perda. Não é promessa de ganho. +18.</p></footer>
 <script>
-const CFG = {"servidor":"https://jlkliqsgmvuprmflrehn.supabase.co/functions/v1/sid","pagina":"https://edlainelima.github.io/sid/","whatsapp":"https://wa.me/message/63Z6J7GLIDC4C1"};
+const CFG = {"servidor":"https://jlkliqsgmvuprmflrehn.supabase.co/functions/v1/sid","pagina":"https://edlainelima.github.io/sid/"};
 const $ = (id) => document.getElementById(id);
 const FALA = {
   nao_achei: 'Não achei uma compra com esses dados. Confira o e-mail e o celular que você usou no pagamento. Se acabou de pagar, espere um minuto e tente de novo.',
@@ -129,7 +129,7 @@ const FALA = {
 };
 const recado = (texto, ajuda) => {
   $('recado').textContent = texto;
-  if (ajuda) { const a = Object.assign(document.createElement('a'), { href: CFG.whatsapp, textContent: 'Falar com a Ed no WhatsApp' }); $('recado').append(' ', a, '.'); }
+  if (ajuda) { const a = Object.assign(document.createElement('a'), { href: 'mailto:meusnegocionsonline21@gmail.com', textContent: 'Escrever para meusnegocionsonline21@gmail.com' }); $('recado').append(' ', a, '.'); }
 };
 $('final').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
 $('form').addEventListener('submit', async (e) => {
